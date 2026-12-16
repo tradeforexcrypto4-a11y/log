@@ -1,1 +1,639 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northstar Markets | Trading Dashboard</title>
+<style>
+:root {
+  --bg:#f3f6fb;
+  --navy:#101d33;
+  --blue:#2864e8;
+  --green:#0c9b72;
+  --red:#dc5360;
+  --text:#172338;
+  --muted:#8995a6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.sidebar{
+  position:fixed;
+  width:230px;
+  height:100vh;
+  background:var(--navy);
+  color:white;
+  padding:25px 18px;
+}
+.brand{
+  font-size:20px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:40px;
+}
+.brand span{color:#4782ff}
+.account{
+  background:#1c2d49;
+  padding:15px;
+  border-radius:9px;
+  margin-bottom:25px;
+}
+.account small{color:#9aaac0}
+.account h3{margin:10px 0}
+nav a{
+  display:block;
+  padding:13px;
+  color:#b8c4d5;
+  text-decoration:none;
+  border-radius:7px;
+}
+nav a:hover{background:#263b5c;color:white}
+.main{
+  margin-left:230px;
+  padding:30px;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+header h1{margin:5px 0}
+.demo{
+  background:#e4f8ef;
+  color:var(--green);
+  padding:9px 15px;
+  border-radius:20px;
+  font-weight:bold;
+}
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.card,.panel{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  border:1px solid #e8edf4;
+}
+.card small{color:var(--muted)}
+.card h2{font-size:24px;margin:15px 0 5px}
+.content{
+  display:grid;
+  grid-template-columns:1.6fr 1fr;
+  gap:18px;
+  margin-top:20px;
+}
+.panel h2{font-size:17px}
+.price{
+  font-size:25px;
+  font-weight:bold;
+  margin:15px 0;
+}
+.green{color:var(--green)}
+.red{color:var(--red)}
+canvas{
+  width:100%;
+  height:200px;
+}
+label{
+  display:block;
+  margin-top:14px;
+  font-size:12px;
+  color:#66748a;
+}
+input,select{
+  width:100%;
+  padding:11px;
+  margin-top:7px;
+  border:1px solid #dfe5ed;
+  border-radius:6px;
+  background:white;
+}
+button{
+  cursor:pointer;
+  border:none;
+  padding:12px;
+  border-radius:7px;
+  font-weight:bold;
+}
+.actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:18px;
+}
+.buy{background:var(--green);color:white}
+.sell{background:var(--red);color:white}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+  min-width:650px;
+}
+th,td{
+  text-align:left;
+  padding:13px 10px;
+  border-bottom:1px solid #edf0f5;
+  font-size:12px;
+}
+th{color:var(--muted)}
+.table-wrap{overflow-x:auto}
+.close{
+  background:#fff0f0;
+  color:var(--red);
+  padding:7px 10px;
+}
+.market-list{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.market-list button{
+  background:#f0f4fa;
+  color:#26364d;
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  margin:30px 0;
+}
+@media(max-width:1000px){
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .content{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .sidebar{
+    position:relative;
+    width:100%;
+    height:auto;
+    padding:15px;
+  }
+  .brand{margin-bottom:15px}
+  .account{display:none}
+  nav{display:flex;overflow:auto}
+  nav a{white-space:nowrap}
+  .main{margin:0;padding:15px}
+  .metrics{grid-template-columns:1fr 1fr;gap:8px}
+  .card{padding:12px}
+  .card h2{font-size:18px}
+  header h1{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="brand"><span>N</span> NORTHSTAR</div>
+
+  <div class="account">
+    <small>DEMO ACCOUNT</small>
+    <h3>NS-204815</h3>
+    <small>Virtual Trading Account</small>
+  </div>
+
+  <nav>
+    <a href="#dashboard">▦ Dashboard</a>
+    <a href="#markets">⌁ Markets</a>
+    <a href="#positions">▤ Positions</a>
+    <a href="#history">◷ History</a>
+  </nav>
+</aside>
+
+<main class="main">
+
+<header>
+  <div>
+    <small>TRADING TERMINAL / DEMO</small>
+    <h1 id="dashboard">Dashboard</h1>
+  </div>
+  <div class="demo">● DEMO MODE</div>
+</header>
+
+<section class="metrics">
+
+  <div class="card">
+    <small>Account Balance</small>
+    <h2 id="balance">$10,000.00</h2>
+    <small>Virtual USD</small>
+  </div>
+
+  <div class="card">
+    <small>Equity</small>
+    <h2 id="equity">$10,000.00</h2>
+    <small>Balance + Floating P/L</small>
+  </div>
+
+  <div class="card">
+    <small>Unrealized P/L</small>
+    <h2 id="profit" class="green">$0.00</h2>
+    <small>Open Positions</small>
+  </div>
+
+  <div class="card">
+    <small>Free Margin</small>
+    <h2 id="margin">$10,000.00</h2>
+    <small>Available Demo Margin</small>
+  </div>
+
+</section>
+
+<section class="content">
+
+<div class="panel" id="markets">
+  <h2>Market Overview</h2>
+  <small>Simulated market prices</small>
+
+  <div class="price" id="marketPrice">1.08420</div>
+
+  <canvas id="chart"></canvas>
+
+  <div class="market-list">
+    <button onclick="selectMarket('EURUSD')">EUR/USD</button>
+    <button onclick="selectMarket('GBPUSD')">GBP/USD</button>
+    <button onclick="selectMarket('USDJPY')">USD/JPY</button>
+    <button onclick="selectMarket('BTCUSD')">BTC/USD</button>
+    <button onclick="selectMarket('ETHUSD')">ETH/USD</button>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>New Order</h2>
+
+  <label>Instrument</label>
+  <select id="symbol">
+    <option value="EURUSD">EUR/USD</option>
+    <option value="GBPUSD">GBP/USD</option>
+    <option value="USDJPY">USD/JPY</option>
+    <option value="BTCUSD">BTC/USD</option>
+    <option value="ETHUSD">ETH/USD</option>
+  </select>
+
+  <label>Order Volume (Lots)</label>
+  <input id="lots" type="number" value="0.10" min="0.01" max="10" step="0.01">
+
+  <label>Leverage</label>
+  <select id="leverage">
+    <option value="10">1:10</option>
+    <option value="50" selected>1:50</option>
+    <option value="100">1:100</option>
+    <option value="200">1:200</option>
+  </select>
+
+  <label>Stop Loss (Optional)</label>
+  <input id="sl" type="number" placeholder="Stop loss price">
+
+  <label>Take Profit (Optional)</label>
+  <input id="tp" type="number" placeholder="Take profit price">
+
+  <div class="price" id="orderPrice">1.08420</div>
+
+  <div class="actions">
+    <button class="sell" onclick="trade('SELL')">SELL</button>
+    <button class="buy" onclick="trade('BUY')">BUY</button>
+  </div>
+
+  <p id="message" style="font-size:12px"></p>
+</div>
+
+</section>
+
+<section class="panel" id="positions" style="margin-top:20px">
+  <h2>Open Positions</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Instrument</th>
+          <th>Side</th>
+          <th>Volume</th>
+          <th>Open Price</th>
+          <th>Current Price</th>
+          <th>Profit/Loss</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="positionRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="history" style="margin-top:20px">
+  <h2>Trading History</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Instrument</th>
+          <th>Side</th>
+          <th>Volume</th>
+          <th>Open</th>
+          <th>Close</th>
+          <th>Realized P/L</th>
+        </tr>
+      </thead>
+      <tbody id="historyRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  Northstar Markets Demo Platform · All prices and orders are simulated.
+  No real funds or brokerage services.
+</footer>
+
+</main>
+
+<script>
+const initialPrices = {
+  EURUSD:1.08420,
+  GBPUSD:1.27140,
+  USDJPY:149.820,
+  BTCUSD:67250,
+  ETHUSD:3520
+};
+
+const precision = {
+  EURUSD:5, GBPUSD:5, USDJPY:3,
+  BTCUSD:2, ETHUSD:2
+};
+
+let prices={...initialPrices};
+let balance=10000;
+let positions=[];
+let history=[];
+let points=[];
+
+try {
+  const saved=JSON.parse(localStorage.getItem("northstar-index-demo"));
+  if(saved && Number.isFinite(saved.balance) &&
+     Array.isArray(saved.positions) && Array.isArray(saved.history)) {
+    balance=saved.balance;
+    positions=saved.positions;
+    history=saved.history;
+  }
+} catch(e) {}
+
+function save(){
+  localStorage.setItem("northstar-index-demo",
+    JSON.stringify({balance,positions,history}));
+}
+
+function fmt(symbol,value){
+  return Number(value).toLocaleString("en-US",{
+    minimumFractionDigits:precision[symbol],
+    maximumFractionDigits:precision[symbol]
+  });
+}
+
+function money(value){
+  return (value<0?"-$":"$")+
+    Math.abs(value).toFixed(2);
+}
+
+function selected(){
+  return document.getElementById("symbol").value;
+}
+
+function selectMarket(symbol){
+  document.getElementById("symbol").value=symbol;
+  updatePrice();
+}
+
+function updatePrice(){
+  const symbol=selected();
+  document.getElementById("marketPrice").textContent=
+    fmt(symbol,prices[symbol]);
+  document.getElementById("orderPrice").textContent=
+    fmt(symbol,prices[symbol]);
+}
+
+function getPL(p){
+  const multiplier =
+    p.symbol==="USDJPY" ? 1000 :
+    (p.symbol==="EURUSD" || p.symbol==="GBPUSD") ? 100000 : 1;
+
+  const difference=prices[p.symbol]-p.open;
+  return difference*(p.side==="BUY"?1:-1)*p.lots*multiplier;
+}
+
+function getUnrealized(){
+  return positions.reduce((sum,p)=>sum+getPL(p),0);
+}
+
+function getMargin(){
+  return positions.reduce((sum,p)=>sum+p.margin,0);
+}
+
+function render(){
+  const unrealized=getUnrealized();
+  const equity=balance+unrealized;
+
+  document.getElementById("balance").textContent=money(balance);
+  document.getElementById("equity").textContent=money(equity);
+  document.getElementById("profit").textContent=money(unrealized);
+  document.getElementById("profit").className=
+    unrealized>=0?"green":"red";
+
+  document.getElementById("margin").textContent=
+    money(Math.max(0,equity-getMargin()));
+
+  const rows=document.getElementById("positionRows");
+
+  rows.innerHTML=positions.length?positions.map((p,i)=>{
+    const pl=getPL(p);
+
+    return `<tr>
+      <td>${p.symbol}</td>
+      <td>${p.side}</td>
+      <td>${p.lots.toFixed(2)}</td>
+      <td>${fmt(p.symbol,p.open)}</td>
+      <td>${fmt(p.symbol,prices[p.symbol])}</td>
+      <td class="${pl>=0?'green':'red'}">${money(pl)}</td>
+      <td><button class="close" onclick="closeTrade('${p.id}')">Close</button></td>
+    </tr>`;
+  }).join("") :
+  '<tr><td colspan="7">No open positions</td></tr>';
+
+  document.getElementById("historyRows").innerHTML=
+    history.length?history.slice().reverse().map(h=>`
+      <tr>
+        <td>${new Date(h.time).toLocaleString()}</td>
+        <td>${h.symbol}</td>
+        <td>${h.side}</td>
+        <td>${h.lots.toFixed(2)}</td>
+        <td>${fmt(h.symbol,h.open)}</td>
+        <td>${fmt(h.symbol,h.close)}</td>
+        <td class="${h.pnl>=0?'green':'red'}">${money(h.pnl)}</td>
+      </tr>
+    `).join("") :
+    '<tr><td colspan="7">No trading history</td></tr>';
+
+  updatePrice();
+}
+
+function trade(side){
+  const symbol=selected();
+  const lots=Number(document.getElementById("lots").value);
+  const leverage=Number(document.getElementById("leverage").value);
+  const sl=Number(document.getElementById("sl").value)||null;
+  const tp=Number(document.getElementById("tp").value)||null;
+
+  if(!Number.isFinite(lots)||lots<0.01||lots>10){
+    message("Volume harus 0.01 sampai 10 lot.");
+    return;
+  }
+
+  const price=prices[symbol];
+
+  if(sl && ((side==="BUY" && sl>=price) ||
+            (side==="SELL" && sl<=price))){
+    message("Stop Loss tidak valid.");
+    return;
+  }
+
+  if(tp && ((side==="BUY" && tp<=price) ||
+            (side==="SELL" && tp>=price))){
+    message("Take Profit tidak valid.");
+    return;
+  }
+
+  const contract=symbol==="BTCUSD"||symbol==="ETHUSD"?1:100000;
+  const margin=price*lots*contract/leverage;
+
+  if(margin>balance+getUnrealized()-getMargin()){
+    message("Free margin tidak mencukupi.");
+    return;
+  }
+
+  positions.push({
+    id:Date.now().toString()+Math.random(),
+    symbol,side,lots,open:price,margin,sl,tp
+  });
+
+  save();
+  render();
+  message(side+" berhasil dibuka. Ini order simulasi.");
+}
+
+function message(text){
+  document.getElementById("message").textContent=text;
+}
+
+function closeTrade(id){
+  const p=positions.find(x=>x.id===id);
+  if(!p)return;
+
+  const pnl=getPL(p);
+  balance+=pnl;
+
+  history.push({
+    ...p,
+    close:prices[p.symbol],
+    pnl,
+    time:new Date().toISOString()
+  });
+
+  positions=positions.filter(x=>x.id!==id);
+
+  save();
+  render();
+}
+
+function drawChart(){
+  const canvas=document.getElementById("chart");
+  const ctx=canvas.getContext("2d");
+  const w=canvas.clientWidth;
+  const h=200;
+  const dpr=window.devicePixelRatio||1;
+
+  canvas.width=w*dpr;
+  canvas.height=h*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+
+  ctx.strokeStyle="#e9eef5";
+  for(let i=1;i<4;i++){
+    ctx.beginPath();
+    ctx.moveTo(0,h*i/4);
+    ctx.lineTo(w,h*i/4);
+    ctx.stroke();
+  }
+
+  if(points.length<2)return;
+
+  const min=Math.min(...points);
+  const max=Math.max(...points);
+  const range=max-min||1;
+
+  ctx.beginPath();
+
+  points.forEach((v,i)=>{
+    const x=i*w/(points.length-1);
+    const y=h-10-(v-min)/range*(h-20);
+    if(i===0)ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+  });
+
+  ctx.strokeStyle="#2864e8";
+  ctx.lineWidth=2;
+  ctx.stroke();
+}
+
+document.getElementById("symbol").addEventListener("change",updatePrice);
+
+setInterval(()=>{
+  Object.keys(prices).forEach(symbol=>{
+    const volatility={
+      EURUSD:.0005,
+      GBPUSD:.0007,
+      USDJPY:.1,
+      BTCUSD:180,
+      ETHUSD:12
+    }[symbol];
+
+    prices[symbol]+=(Math.random()-.49)*volatility;
+  });
+
+  points.push(prices[selected()]);
+  if(points.length>60)points.shift();
+
+  [...positions].forEach(p=>{
+    const price=prices[p.symbol];
+    const hitSL=p.sl &&
+      (p.side==="BUY"?price<=p.sl:price>=p.sl);
+    const hitTP=p.tp &&
+      (p.side==="BUY"?price>=p.tp:price<=p.tp);
+
+    if(hitSL||hitTP)closeTrade(p.id);
+  });
+
+  render();
+  drawChart();
+},2500);
+
+window.addEventListener("resize",drawChart);
+
+points=Array.from({length:60},(_,i)=>
+  prices.EURUSD+(Math.random()-.5)*.002
+);
+
+render();
+drawChart();
+</script>
+
+</body>
+</html>
+
