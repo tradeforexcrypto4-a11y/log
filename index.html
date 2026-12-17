@@ -4,636 +4,850 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Northstar Markets | Trading Dashboard</title>
+<title>YELLOWPAY - Digital Wallet</title>
+
 <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
 :root {
-  --bg:#f3f6fb;
-  --navy:#101d33;
-  --blue:#2864e8;
-  --green:#0c9b72;
-  --red:#dc5360;
-  --text:#172338;
-  --muted:#8995a6;
+    --yellow: #ffca05;
+    --dark: #171717;
+    --light: #fffdf5;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
+
+body {
+    background: #f5f5f5;
+    color: var(--dark);
 }
-.sidebar{
-  position:fixed;
-  width:230px;
-  height:100vh;
-  background:var(--navy);
-  color:white;
-  padding:25px 18px;
+
+/* LOGIN */
+
+#loginPage {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--yellow);
+    padding: 20px;
 }
-.brand{
-  font-size:20px;
-  font-weight:bold;
-  letter-spacing:2px;
-  margin-bottom:40px;
+
+.login-box {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px #0002;
 }
-.brand span{color:#4782ff}
-.account{
-  background:#1c2d49;
-  padding:15px;
-  border-radius:9px;
-  margin-bottom:25px;
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 10px;
 }
-.account small{color:#9aaac0}
-.account h3{margin:10px 0}
-nav a{
-  display:block;
-  padding:13px;
-  color:#b8c4d5;
-  text-decoration:none;
-  border-radius:7px;
+
+.logo span {
+    color: #e5ad00;
 }
-nav a:hover{background:#263b5c;color:white}
-.main{
-  margin-left:230px;
-  padding:30px;
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 30px;
 }
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:25px;
+
+.login-box input {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
 }
-header h1{margin:5px 0}
-.demo{
-  background:#e4f8ef;
-  color:var(--green);
-  padding:9px 15px;
-  border-radius:20px;
-  font-weight:bold;
+
+.login-box input:focus {
+    border-color: var(--yellow);
 }
-.metrics{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
+
+.btn {
+    width: 100%;
+    border: none;
+    background: var(--yellow);
+    padding: 15px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 15px;
 }
-.card,.panel{
-  background:white;
-  padding:20px;
-  border-radius:12px;
-  border:1px solid #e8edf4;
+
+.btn:hover {
+    background: #edb900;
 }
-.card small{color:var(--muted)}
-.card h2{font-size:24px;margin:15px 0 5px}
-.content{
-  display:grid;
-  grid-template-columns:1.6fr 1fr;
-  gap:18px;
-  margin-top:20px;
+
+.switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
 }
-.panel h2{font-size:17px}
-.price{
-  font-size:25px;
-  font-weight:bold;
-  margin:15px 0;
+
+.switch a {
+    color: #d69f00;
+    cursor: pointer;
+    font-weight: bold;
 }
-.green{color:var(--green)}
-.red{color:var(--red)}
-canvas{
-  width:100%;
-  height:200px;
+
+/* DASHBOARD */
+
+#dashboard {
+    display: none;
+    min-height: 100vh;
 }
-label{
-  display:block;
-  margin-top:14px;
-  font-size:12px;
-  color:#66748a;
+
+.sidebar {
+    width: 240px;
+    background: white;
+    height: 100vh;
+    position: fixed;
+    padding: 25px;
+    box-shadow: 2px 0 10px #00000008;
 }
-input,select{
-  width:100%;
-  padding:11px;
-  margin-top:7px;
-  border:1px solid #dfe5ed;
-  border-radius:6px;
-  background:white;
+
+.sidebar .logo {
+    margin: 15px 0 40px;
 }
-button{
-  cursor:pointer;
-  border:none;
-  padding:12px;
-  border-radius:7px;
-  font-weight:bold;
+
+.menu {
+    padding: 14px;
+    margin: 8px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #555;
+    font-weight: bold;
 }
-.actions{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-top:18px;
+
+.menu:hover,
+.menu.active {
+    background: var(--yellow);
+    color: black;
 }
-.buy{background:var(--green);color:white}
-.sell{background:var(--red);color:white}
-table{
-  width:100%;
-  border-collapse:collapse;
-  margin-top:15px;
-  min-width:650px;
+
+.main {
+    margin-left: 240px;
+    padding: 30px;
 }
-th,td{
-  text-align:left;
-  padding:13px 10px;
-  border-bottom:1px solid #edf0f5;
-  font-size:12px;
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
 }
-th{color:var(--muted)}
-.table-wrap{overflow-x:auto}
-.close{
-  background:#fff0f0;
-  color:var(--red);
-  padding:7px 10px;
+
+.user {
+    background: white;
+    padding: 12px 18px;
+    border-radius: 12px;
 }
-.market-list{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:15px;
+
+.balance-card {
+    background: var(--yellow);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px #ffca0530;
 }
-.market-list button{
-  background:#f0f4fa;
-  color:#26364d;
+
+.balance-card p {
+    color: #444;
 }
-footer{
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  margin:30px 0;
+
+.balance {
+    font-size: 35px;
+    font-weight: 900;
+    margin: 15px 0;
 }
-@media(max-width:1000px){
-  .metrics{grid-template-columns:repeat(2,1fr)}
-  .content{grid-template-columns:1fr}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
 }
-@media(max-width:650px){
-  .sidebar{
-    position:relative;
-    width:100%;
-    height:auto;
-    padding:15px;
-  }
-  .brand{margin-bottom:15px}
-  .account{display:none}
-  nav{display:flex;overflow:auto}
-  nav a{white-space:nowrap}
-  .main{margin:0;padding:15px}
-  .metrics{grid-template-columns:1fr 1fr;gap:8px}
-  .card{padding:12px}
-  .card h2{font-size:18px}
-  header h1{font-size:21px}
+
+.action {
+    background: white;
+    border-radius: 15px;
+    padding: 20px 10px;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+}
+
+.action:hover {
+    background: #fff6d5;
+}
+
+.action .icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-top: 20px;
+}
+
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    padding: 17px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.income {
+    color: green;
+    font-weight: bold;
+}
+
+.expense {
+    color: red;
+    font-weight: bold;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.section input {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.section button {
+    padding: 13px 25px;
+    background: var(--yellow);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* MOBILE */
+
+@media(max-width:768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        bottom: 0;
+        top: auto;
+        display: flex;
+        justify-content: space-around;
+        padding: 8px 3px;
+        z-index: 10;
+    }
+
+    .sidebar .logo {
+        display: none;
+    }
+
+    .menu {
+        font-size: 11px;
+        padding: 12px 5px;
+        margin: 0;
+        text-align: center;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+        padding-bottom: 100px;
+    }
+
+    .actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .topbar h2 {
+        font-size: 19px;
+    }
+
+    .balance {
+        font-size: 28px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<aside class="sidebar">
-  <div class="brand"><span>N</span> NORTHSTAR</div>
+<!-- LOGIN PAGE -->
 
-  <div class="account">
-    <small>DEMO ACCOUNT</small>
-    <h3>NS-204815</h3>
-    <small>Virtual Trading Account</small>
-  </div>
+<div id="loginPage">
+    <div class="login-box">
 
-  <nav>
-    <a href="#dashboard">▦ Dashboard</a>
-    <a href="#markets">⌁ Markets</a>
-    <a href="#positions">▤ Positions</a>
-    <a href="#history">◷ History</a>
-  </nav>
-</aside>
+        <div class="logo">YELLOW<span>PAY.</span></div>
+        <p class="subtitle">Your Digital Wallet</p>
 
-<main class="main">
+        <div id="loginForm">
+            <h2>Welcome Back!</h2>
+            <p style="color:#888;margin:10px 0 15px">
+                Login ke akun Anda
+            </p>
 
-<header>
-  <div>
-    <small>TRADING TERMINAL / DEMO</small>
-    <h1 id="dashboard">Dashboard</h1>
-  </div>
-  <div class="demo">● DEMO MODE</div>
-</header>
+            <input id="loginEmail" type="email"
+            placeholder="Email address">
 
-<section class="metrics">
+            <input id="loginPassword" type="password"
+            placeholder="Password">
 
-  <div class="card">
-    <small>Account Balance</small>
-    <h2 id="balance">$10,000.00</h2>
-    <small>Virtual USD</small>
-  </div>
+            <button class="btn" onclick="login()">
+                LOGIN SEKARANG
+            </button>
 
-  <div class="card">
-    <small>Equity</small>
-    <h2 id="equity">$10,000.00</h2>
-    <small>Balance + Floating P/L</small>
-  </div>
+            <div class="switch">
+                Belum punya akun?
+                <a onclick="showRegister()">Daftar</a>
+            </div>
+        </div>
 
-  <div class="card">
-    <small>Unrealized P/L</small>
-    <h2 id="profit" class="green">$0.00</h2>
-    <small>Open Positions</small>
-  </div>
+        <div id="registerForm" style="display:none">
+            <h2>Buat Akun</h2>
 
-  <div class="card">
-    <small>Free Margin</small>
-    <h2 id="margin">$10,000.00</h2>
-    <small>Available Demo Margin</small>
-  </div>
+            <input id="regName" placeholder="Nama lengkap">
 
-</section>
+            <input id="regEmail" type="email"
+            placeholder="Email address">
 
-<section class="content">
+            <input id="regPassword" type="password"
+            placeholder="Buat password">
 
-<div class="panel" id="markets">
-  <h2>Market Overview</h2>
-  <small>Simulated market prices</small>
+            <button class="btn" onclick="register()">
+                DAFTAR SEKARANG
+            </button>
 
-  <div class="price" id="marketPrice">1.08420</div>
+            <div class="switch">
+                Sudah punya akun?
+                <a onclick="showLogin()">Login</a>
+            </div>
+        </div>
 
-  <canvas id="chart"></canvas>
-
-  <div class="market-list">
-    <button onclick="selectMarket('EURUSD')">EUR/USD</button>
-    <button onclick="selectMarket('GBPUSD')">GBP/USD</button>
-    <button onclick="selectMarket('USDJPY')">USD/JPY</button>
-    <button onclick="selectMarket('BTCUSD')">BTC/USD</button>
-    <button onclick="selectMarket('ETHUSD')">ETH/USD</button>
-  </div>
+    </div>
 </div>
 
-<div class="panel">
-  <h2>New Order</h2>
+<!-- DASHBOARD -->
 
-  <label>Instrument</label>
-  <select id="symbol">
-    <option value="EURUSD">EUR/USD</option>
-    <option value="GBPUSD">GBP/USD</option>
-    <option value="USDJPY">USD/JPY</option>
-    <option value="BTCUSD">BTC/USD</option>
-    <option value="ETHUSD">ETH/USD</option>
-  </select>
+<div id="dashboard">
 
-  <label>Order Volume (Lots)</label>
-  <input id="lots" type="number" value="0.10" min="0.01" max="10" step="0.01">
+    <aside class="sidebar">
 
-  <label>Leverage</label>
-  <select id="leverage">
-    <option value="10">1:10</option>
-    <option value="50" selected>1:50</option>
-    <option value="100">1:100</option>
-    <option value="200">1:200</option>
-  </select>
+        <div class="logo">YELLOW<span>PAY.</span></div>
 
-  <label>Stop Loss (Optional)</label>
-  <input id="sl" type="number" placeholder="Stop loss price">
+        <div class="menu active" onclick="showPage('home',this)">
+            🏠 Home
+        </div>
 
-  <label>Take Profit (Optional)</label>
-  <input id="tp" type="number" placeholder="Take profit price">
+        <div class="menu" onclick="showPage('topup',this)">
+            💰 Top Up
+        </div>
 
-  <div class="price" id="orderPrice">1.08420</div>
+        <div class="menu" onclick="showPage('transfer',this)">
+            💸 Transfer
+        </div>
 
-  <div class="actions">
-    <button class="sell" onclick="trade('SELL')">SELL</button>
-    <button class="buy" onclick="trade('BUY')">BUY</button>
-  </div>
+        <div class="menu" onclick="showPage('history',this)">
+            📋 History
+        </div>
 
-  <p id="message" style="font-size:12px"></p>
+        <div class="menu" onclick="showPage('profile',this)">
+            👤 Profile
+        </div>
+
+        <div class="menu" onclick="logout()">
+            🚪 Logout
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h2 id="welcome">Dashboard</h2>
+                <p style="color:#888">Selamat datang di YellowPay</p>
+            </div>
+
+            <div class="user" id="userDisplay">
+                👤 User
+            </div>
+        </div>
+
+        <!-- HOME -->
+
+        <div id="home" class="section active">
+
+            <div class="balance-card">
+                <p>Total Saldo Anda</p>
+                <div class="balance" id="balance">
+                    Rp 0
+                </div>
+                <p>💛 YellowPay Wallet</p>
+            </div>
+
+            <h3>Menu Transaksi</h3>
+
+            <div class="actions">
+
+                <button class="action"
+                onclick="showPage('topup')">
+                    <div class="icon">💰</div>
+                    Top Up
+                </button>
+
+                <button class="action"
+                onclick="showPage('transfer')">
+                    <div class="icon">💸</div>
+                    Transfer
+                </button>
+
+                <button class="action"
+                onclick="showPage('history')">
+                    <div class="icon">📋</div>
+                    History
+                </button>
+
+                <button class="action"
+                onclick="showPage('profile')">
+                    <div class="icon">👤</div>
+                    Profile
+                </button>
+
+            </div>
+
+            <div class="panel">
+                <h3>Transaksi Terbaru</h3>
+                <div id="recentTransactions">
+                    <p style="color:#999;margin-top:20px">
+                        Belum ada transaksi.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TOP UP -->
+
+        <div id="topup" class="section">
+
+            <div class="panel">
+                <h2>Top Up Saldo</h2>
+                <p style="color:#888;margin-top:10px">
+                    Tambahkan saldo ke dompet digital Anda.
+                </p>
+
+                <input id="topupAmount"
+                type="number" min="1"
+                placeholder="Masukkan nominal top up">
+
+                <button onclick="topup()">
+                    TOP UP SEKARANG
+                </button>
+
+                <p style="color:#999;margin-top:15px;font-size:13px">
+                    Mode simulasi: saldo demo bertambah tanpa pembayaran nyata.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- TRANSFER -->
+
+        <div id="transfer" class="section">
+
+            <div class="panel">
+                <h2>Transfer Saldo</h2>
+
+                <input id="receiver"
+                placeholder="Nama penerima">
+
+                <input id="transferAmount"
+                type="number" min="1"
+                placeholder="Nominal transfer">
+
+                <button onclick="transfer()">
+                    KIRIM SALDO
+                </button>
+
+                <p style="color:#999;margin-top:15px;font-size:13px">
+                    Simulasi transfer internal, bukan transfer uang sungguhan.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- HISTORY -->
+
+        <div id="history" class="section">
+
+            <div class="panel">
+                <h2>Riwayat Transaksi</h2>
+                <div id="allTransactions"></div>
+            </div>
+
+        </div>
+
+        <!-- PROFILE -->
+
+        <div id="profile" class="section">
+
+            <div class="panel">
+                <h2>Profil Pengguna</h2>
+
+                <p style="margin-top:20px">Nama</p>
+                <input id="profileName" readonly>
+
+                <p>Email</p>
+                <input id="profileEmail" readonly>
+
+                <p>Nomor Akun Demo</p>
+                <input id="accountNumber" readonly>
+
+                <button onclick="logout()">
+                    LOGOUT
+                </button>
+            </div>
+
+        </div>
+
+    </main>
 </div>
-
-</section>
-
-<section class="panel" id="positions" style="margin-top:20px">
-  <h2>Open Positions</h2>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Instrument</th>
-          <th>Side</th>
-          <th>Volume</th>
-          <th>Open Price</th>
-          <th>Current Price</th>
-          <th>Profit/Loss</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="positionRows"></tbody>
-    </table>
-  </div>
-</section>
-
-<section class="panel" id="history" style="margin-top:20px">
-  <h2>Trading History</h2>
-
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Time</th>
-          <th>Instrument</th>
-          <th>Side</th>
-          <th>Volume</th>
-          <th>Open</th>
-          <th>Close</th>
-          <th>Realized P/L</th>
-        </tr>
-      </thead>
-      <tbody id="historyRows"></tbody>
-    </table>
-  </div>
-</section>
-
-<footer>
-  Northstar Markets Demo Platform · All prices and orders are simulated.
-  No real funds or brokerage services.
-</footer>
-
-</main>
 
 <script>
-const initialPrices = {
-  EURUSD:1.08420,
-  GBPUSD:1.27140,
-  USDJPY:149.820,
-  BTCUSD:67250,
-  ETHUSD:3520
+
+// DATABASE DEMO
+
+let currentUser = null;
+
+function getUsers() {
+    return JSON.parse(localStorage.getItem("yp_users") || "{}");
+}
+
+function saveUsers(users) {
+    localStorage.setItem("yp_users", JSON.stringify(users));
+}
+
+// REGISTER
+
+function showRegister() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("registerForm").style.display = "block";
+}
+
+function showLogin() {
+    document.getElementById("loginForm").style.display = "block";
+    document.getElementById("registerForm").style.display = "none";
+}
+
+function register() {
+
+    let name = document.getElementById("regName").value.trim();
+    let email = document.getElementById("regEmail").value.trim().toLowerCase();
+    let password = document.getElementById("regPassword").value;
+
+    if (!name || !email || !password) {
+        alert("Lengkapi semua data!");
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert("Format email tidak valid!");
+        return;
+    }
+
+    if (password.length < 6) {
+        alert("Password minimal 6 karakter!");
+        return;
+    }
+
+    let users = getUsers();
+
+    if (users[email]) {
+        alert("Email sudah terdaftar!");
+        return;
+    }
+
+    users[email] = {
+        name: name,
+        email: email,
+        password: password,
+        balance: 100000,
+        account: "YP" + Date.now().toString().slice(-8),
+        transactions: []
+    };
+
+    saveUsers(users);
+
+    alert("Registrasi berhasil! Silakan login.");
+
+    showLogin();
+}
+
+// LOGIN
+
+function login() {
+
+    let email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    let password = document.getElementById("loginPassword").value;
+
+    let users = getUsers();
+
+    if (!users[email] || users[email].password !== password) {
+        alert("Email atau password salah!");
+        return;
+    }
+
+    currentUser = email;
+
+    localStorage.setItem("yp_session", email);
+
+    openDashboard();
+}
+
+// DASHBOARD
+
+function openDashboard() {
+
+    let users = getUsers();
+
+    if (!currentUser || !users[currentUser]) return;
+
+    let user = users[currentUser];
+
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+
+    document.getElementById("welcome").innerText =
+        "Halo, " + user.name;
+
+    document.getElementById("userDisplay").innerText =
+        "👤 " + user.name;
+
+    document.getElementById("profileName").value = user.name;
+    document.getElementById("profileEmail").value = user.email;
+    document.getElementById("accountNumber").value = user.account;
+
+    updateDashboard();
+}
+
+// SALDO
+
+function updateDashboard() {
+
+    let user = getUsers()[currentUser];
+
+    document.getElementById("balance").innerText =
+        "Rp " + user.balance.toLocaleString("id-ID");
+
+    renderTransactions();
+}
+
+// NAVIGASI
+
+function showPage(page, element) {
+
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".menu").forEach(menu => {
+        menu.classList.remove("active");
+    });
+
+    if (element) element.classList.add("active");
+
+    updateDashboard();
+}
+
+// SIMPAN TRANSAKSI
+
+function addTransaction(type, description, amount) {
+
+    let users = getUsers();
+    let user = users[currentUser];
+
+    user.transactions.unshift({
+        type: type,
+        description: description,
+        amount: amount,
+        date: new Date().toLocaleString("id-ID")
+    });
+
+    saveUsers(users);
+}
+
+// TOP UP
+
+function topup() {
+
+    let amount = Number(document.getElementById("topupAmount").value);
+
+    if (!Number.isSafeInteger(amount) || amount <= 0) {
+        alert("Masukkan nominal yang valid!");
+        return;
+    }
+
+    let users = getUsers();
+
+    users[currentUser].balance += amount;
+
+    addTransaction(
+        "income",
+        "Top Up Saldo Demo",
+        amount
+    );
+
+    document.getElementById("topupAmount").value = "";
+
+    alert("Top Up demo berhasil!");
+
+    updateDashboard();
+}
+
+// TRANSFER
+
+function transfer() {
+
+    let receiver = document.getElementById("receiver").value.trim();
+
+    let amount = Number(document.getElementById("transferAmount").value);
+
+    if (!receiver || !Number.isSafeInteger(amount) || amount <= 0) {
+        alert("Masukkan data transfer yang valid!");
+        return;
+    }
+
+    let users = getUsers();
+
+    if (users[currentUser].balance < amount) {
+        alert("Saldo tidak mencukupi!");
+        return;
+    }
+
+    users[currentUser].balance -= amount;
+
+    addTransaction(
+        "expense",
+        "Transfer ke " + receiver,
+        amount
+    );
+
+    document.getElementById("receiver").value = "";
+    document.getElementById("transferAmount").value = "";
+
+    alert("Transfer demo berhasil!");
+
+    updateDashboard();
+}
+
+// RIWAYAT
+
+function renderTransactions() {
+
+    let user = getUsers()[currentUser];
+
+    let transactions = user.transactions;
+
+    let html = "";
+
+    transactions.forEach(t => {
+
+        let color = t.type === "income" ? "income" : "expense";
+
+        let sign = t.type === "income" ? "+" : "-";
+
+        html += `
+            <div class="transaction">
+                <div>
+                    <b>${escapeHTML(t.description)}</b>
+                    <p style="font-size:12px;color:#999;margin-top:5px">
+                        ${escapeHTML(t.date)}
+                    </p>
+                </div>
+
+                <div class="${color}">
+                    ${sign} Rp ${t.amount.toLocaleString("id-ID")}
+                </div>
+            </div>
+        `;
+    });
+
+    if (!html) {
+        html = "<p style='color:#999;margin-top:20px'>Belum ada transaksi.</p>";
+    }
+
+    document.getElementById("recentTransactions").innerHTML =
+        html;
+
+    document.getElementById("allTransactions").innerHTML =
+        html;
+}
+
+// AMANKAN TEKS DARI INPUT PENGGUNA
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// LOGOUT
+
+function logout() {
+
+    localStorage.removeItem("yp_session");
+
+    currentUser = null;
+
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+
+    showLogin();
+}
+
+// AUTO LOGIN DEMO
+
+window.onload = function() {
+
+    let session = localStorage.getItem("yp_session");
+    let users = getUsers();
+
+    if (session && users[session]) {
+        currentUser = session;
+        openDashboard();
+    }
 };
 
-const precision = {
-  EURUSD:5, GBPUSD:5, USDJPY:3,
-  BTCUSD:2, ETHUSD:2
-};
-
-let prices={...initialPrices};
-let balance=10000;
-let positions=[];
-let history=[];
-let points=[];
-
-try {
-  const saved=JSON.parse(localStorage.getItem("northstar-index-demo"));
-  if(saved && Number.isFinite(saved.balance) &&
-     Array.isArray(saved.positions) && Array.isArray(saved.history)) {
-    balance=saved.balance;
-    positions=saved.positions;
-    history=saved.history;
-  }
-} catch(e) {}
-
-function save(){
-  localStorage.setItem("northstar-index-demo",
-    JSON.stringify({balance,positions,history}));
-}
-
-function fmt(symbol,value){
-  return Number(value).toLocaleString("en-US",{
-    minimumFractionDigits:precision[symbol],
-    maximumFractionDigits:precision[symbol]
-  });
-}
-
-function money(value){
-  return (value<0?"-$":"$")+
-    Math.abs(value).toFixed(2);
-}
-
-function selected(){
-  return document.getElementById("symbol").value;
-}
-
-function selectMarket(symbol){
-  document.getElementById("symbol").value=symbol;
-  updatePrice();
-}
-
-function updatePrice(){
-  const symbol=selected();
-  document.getElementById("marketPrice").textContent=
-    fmt(symbol,prices[symbol]);
-  document.getElementById("orderPrice").textContent=
-    fmt(symbol,prices[symbol]);
-}
-
-function getPL(p){
-  const multiplier =
-    p.symbol==="USDJPY" ? 1000 :
-    (p.symbol==="EURUSD" || p.symbol==="GBPUSD") ? 100000 : 1;
-
-  const difference=prices[p.symbol]-p.open;
-  return difference*(p.side==="BUY"?1:-1)*p.lots*multiplier;
-}
-
-function getUnrealized(){
-  return positions.reduce((sum,p)=>sum+getPL(p),0);
-}
-
-function getMargin(){
-  return positions.reduce((sum,p)=>sum+p.margin,0);
-}
-
-function render(){
-  const unrealized=getUnrealized();
-  const equity=balance+unrealized;
-
-  document.getElementById("balance").textContent=money(balance);
-  document.getElementById("equity").textContent=money(equity);
-  document.getElementById("profit").textContent=money(unrealized);
-  document.getElementById("profit").className=
-    unrealized>=0?"green":"red";
-
-  document.getElementById("margin").textContent=
-    money(Math.max(0,equity-getMargin()));
-
-  const rows=document.getElementById("positionRows");
-
-  rows.innerHTML=positions.length?positions.map((p,i)=>{
-    const pl=getPL(p);
-
-    return `<tr>
-      <td>${p.symbol}</td>
-      <td>${p.side}</td>
-      <td>${p.lots.toFixed(2)}</td>
-      <td>${fmt(p.symbol,p.open)}</td>
-      <td>${fmt(p.symbol,prices[p.symbol])}</td>
-      <td class="${pl>=0?'green':'red'}">${money(pl)}</td>
-      <td><button class="close" onclick="closeTrade('${p.id}')">Close</button></td>
-    </tr>`;
-  }).join("") :
-  '<tr><td colspan="7">No open positions</td></tr>';
-
-  document.getElementById("historyRows").innerHTML=
-    history.length?history.slice().reverse().map(h=>`
-      <tr>
-        <td>${new Date(h.time).toLocaleString()}</td>
-        <td>${h.symbol}</td>
-        <td>${h.side}</td>
-        <td>${h.lots.toFixed(2)}</td>
-        <td>${fmt(h.symbol,h.open)}</td>
-        <td>${fmt(h.symbol,h.close)}</td>
-        <td class="${h.pnl>=0?'green':'red'}">${money(h.pnl)}</td>
-      </tr>
-    `).join("") :
-    '<tr><td colspan="7">No trading history</td></tr>';
-
-  updatePrice();
-}
-
-function trade(side){
-  const symbol=selected();
-  const lots=Number(document.getElementById("lots").value);
-  const leverage=Number(document.getElementById("leverage").value);
-  const sl=Number(document.getElementById("sl").value)||null;
-  const tp=Number(document.getElementById("tp").value)||null;
-
-  if(!Number.isFinite(lots)||lots<0.01||lots>10){
-    message("Volume harus 0.01 sampai 10 lot.");
-    return;
-  }
-
-  const price=prices[symbol];
-
-  if(sl && ((side==="BUY" && sl>=price) ||
-            (side==="SELL" && sl<=price))){
-    message("Stop Loss tidak valid.");
-    return;
-  }
-
-  if(tp && ((side==="BUY" && tp<=price) ||
-            (side==="SELL" && tp>=price))){
-    message("Take Profit tidak valid.");
-    return;
-  }
-
-  const contract=symbol==="BTCUSD"||symbol==="ETHUSD"?1:100000;
-  const margin=price*lots*contract/leverage;
-
-  if(margin>balance+getUnrealized()-getMargin()){
-    message("Free margin tidak mencukupi.");
-    return;
-  }
-
-  positions.push({
-    id:Date.now().toString()+Math.random(),
-    symbol,side,lots,open:price,margin,sl,tp
-  });
-
-  save();
-  render();
-  message(side+" berhasil dibuka. Ini order simulasi.");
-}
-
-function message(text){
-  document.getElementById("message").textContent=text;
-}
-
-function closeTrade(id){
-  const p=positions.find(x=>x.id===id);
-  if(!p)return;
-
-  const pnl=getPL(p);
-  balance+=pnl;
-
-  history.push({
-    ...p,
-    close:prices[p.symbol],
-    pnl,
-    time:new Date().toISOString()
-  });
-
-  positions=positions.filter(x=>x.id!==id);
-
-  save();
-  render();
-}
-
-function drawChart(){
-  const canvas=document.getElementById("chart");
-  const ctx=canvas.getContext("2d");
-  const w=canvas.clientWidth;
-  const h=200;
-  const dpr=window.devicePixelRatio||1;
-
-  canvas.width=w*dpr;
-  canvas.height=h*dpr;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,w,h);
-
-  ctx.strokeStyle="#e9eef5";
-  for(let i=1;i<4;i++){
-    ctx.beginPath();
-    ctx.moveTo(0,h*i/4);
-    ctx.lineTo(w,h*i/4);
-    ctx.stroke();
-  }
-
-  if(points.length<2)return;
-
-  const min=Math.min(...points);
-  const max=Math.max(...points);
-  const range=max-min||1;
-
-  ctx.beginPath();
-
-  points.forEach((v,i)=>{
-    const x=i*w/(points.length-1);
-    const y=h-10-(v-min)/range*(h-20);
-    if(i===0)ctx.moveTo(x,y);
-    else ctx.lineTo(x,y);
-  });
-
-  ctx.strokeStyle="#2864e8";
-  ctx.lineWidth=2;
-  ctx.stroke();
-}
-
-document.getElementById("symbol").addEventListener("change",updatePrice);
-
-setInterval(()=>{
-  Object.keys(prices).forEach(symbol=>{
-    const volatility={
-      EURUSD:.0005,
-      GBPUSD:.0007,
-      USDJPY:.1,
-      BTCUSD:180,
-      ETHUSD:12
-    }[symbol];
-
-    prices[symbol]+=(Math.random()-.49)*volatility;
-  });
-
-  points.push(prices[selected()]);
-  if(points.length>60)points.shift();
-
-  [...positions].forEach(p=>{
-    const price=prices[p.symbol];
-    const hitSL=p.sl &&
-      (p.side==="BUY"?price<=p.sl:price>=p.sl);
-    const hitTP=p.tp &&
-      (p.side==="BUY"?price>=p.tp:price<=p.tp);
-
-    if(hitSL||hitTP)closeTrade(p.id);
-  });
-
-  render();
-  drawChart();
-},2500);
-
-window.addEventListener("resize",drawChart);
-
-points=Array.from({length:60},(_,i)=>
-  prices.EURUSD+(Math.random()-.5)*.002
-);
-
-render();
-drawChart();
 </script>
 
 </body>
 </html>
-
