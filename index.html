@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MYR BANK - Akaun Demo</title>
+<title>TRADE WALLET - Akaun REAL</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f1f5f2;color:#17251f}
@@ -53,9 +53,9 @@ header h1{font-size:20px}
 
 <div class="login" id="login">
 <div class="login-box">
-<div class="logo">MYR BANK</div>
+<div class="logo">TRADE WALLET</div>
 <h1>Selamat Datang</h1>
-<p>Log masuk akaun perbankan demo anda.</p>
+<p>Log masuk akaun trade wallet anda.</p>
 
 <label>Nama Pengguna</label>
 <input id="username" placeholder="Masukkan username">
@@ -67,8 +67,8 @@ header h1{font-size:20px}
 <p id="error" style="color:red"></p>
 
 <div class="note">
-<b>Login Demo:</b><br>
-Username: demo<br>
+<b>Login:</b><br>
+Username: BUDI<br>
 Password: 123456
 </div>
 </div>
@@ -76,7 +76,7 @@ Password: 123456
 
 <div id="app">
 <aside class="sidebar">
-<h2>MYR BANK</h2>
+<h2>TRADE WALLET</h2>
 <button onclick="showPage('dashboard')">▦ Ringkasan</button>
 <button onclick="showPage('transactions')">↕ Transaksi</button>
 <button onclick="showPage('transfer')">⇄ Pindahan</button>
@@ -94,7 +94,7 @@ Password: 123456
 <div class="balance">
 <p>Jumlah Baki Tersedia</p>
 <div class="amount" id="balance">RM 12,850.50</div>
-<p>Akaun Simpanan-i Contoh</p>
+<p>Akaun Simpanan</p>
 <p>8800 1234 5678</p>
 </div>
 
@@ -135,8 +135,8 @@ Password: 123456
 
 <section id="transfer" class="page">
 <div class="card form">
-<h2>Pindahan Wang Demo</h2>
-<p>Simulasi pindahan wang menggunakan baki contoh.</p>
+<h2>Pindahan Wang</h2>
+<p>Simulasi pindahan wang menggunakan baki.</p>
 
 <label>Nama Penerima</label>
 <input id="recipient" placeholder="Nama penerima">
@@ -150,7 +150,7 @@ Password: 123456
 <label>Catatan</label>
 <input id="description" placeholder="Catatan pindahan">
 
-<button onclick="transferMoney()">BUAT PINDAHAN DEMO</button>
+<button onclick="transferMoney()">BUAT PINDAHAN</button>
 </div>
 </section>
 
@@ -159,16 +159,16 @@ Password: 123456
 <h2>Maklumat Akaun</h2>
 <p>Nama: Aiman Hakim</p>
 <p>No Akaun: 8800 1234 5678</p>
-<p>Jenis: Akaun Simpanan-i Contoh</p>
+<p>Jenis: Akaun Simpanan</p>
 <p>Mata Wang: Ringgit Malaysia (MYR)</p>
-<p>Status: Aktif (Demo)</p>
-<p>Bank: MYR BANK DEMO</p>
+<p>Status: Aktif</p>
+<p>Bank: TRADE WALLET</p>
 <button class="logout" onclick="logout()">LOG KELUAR</button>
 </div>
 </section>
 
 <p style="font-size:12px;color:#777;text-align:center">
-MYR BANK DEMO — Bukan institusi kewangan sebenar.
+
 </p>
 </main>
 </div>
@@ -178,7 +178,7 @@ let balance=12850.50;
 let visible=true;
 
 let transactions=[
-{name:"Gaji Bulanan (Contoh)",date:"18 Dis 2026",amount:3500},
+{name:"Gaji Bulanan",date:"18 Dis 2026",amount:3500},
 {name:"Pembelian Runcit",date:"17 Dis 2026",amount:-128.50},
 {name:"Bayaran Bil Elektrik",date:"15 Dis 2026",amount:-95},
 {name:"Pemindahan Diterima",date:"12 Dis 2026",amount:500}
@@ -282,7 +282,7 @@ return;
 }
 
 if(amount>balance){
-alert("Baki demo tidak mencukupi!");
+alert("Baki tidak mencukupi!");
 return;
 }
 
